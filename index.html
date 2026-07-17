@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lior's Adventure Invitation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-stone-900 text-stone-800 font-serif flex items-center justify-center min-h-screen overflow-hidden">
+
+    <!-- Storybook Container -->
+    <div id="storybook" class="relative w-[95vw] h-[60vw] max-w-[1024px] max-h-[640px] perspective shadow-2xl">
+        
+        <!-- PAGE 7: The Treasure Map (Fully Interactive) -->
+        <div class="page" data-page="7">
+            <div class="page-content bg-cover bg-center relative overflow-hidden" id="map-page" style="background-image: url('assets/map.png');">
+                
+                <!-- Floating Animated Clouds/Birds in the Background Sky -->
+                <div class="birds-container absolute top-10 left-0 w-full h-20 pointer-events-none z-10">
+                    <div class="bird bird-1"></div>
+                    <div class="bird bird-2"></div>
+                </div>
+
+                <!-- SVG Overlay for Interactive Paths -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" id="map-svg-overlay">
+                    <path id="path-to-church" d="M 300 450 Q 400 420 500 460 T 720 580" fill="none" stroke="transparent" />
+                    <path id="path-to-venue" d="M 300 450 Q 250 350 300 280" fill="none" stroke="transparent" />
+                </svg>
+
+                <!-- Interactive Target Zones -->
+                <div id="zone-church" class="absolute w-20 h-24 cursor-pointer z-20" style="bottom: 12%; right: 20%;" aria-label="Church Destination"></div>
+                <div id="zone-venue" class="absolute w-28 h-28 cursor-pointer z-20" style="top: 25%; left: 22%;" aria-label="Celebration Venue"></div>
+
+                <!-- Custom Generated Lior Character (Fully Draggable) -->
+                <div id="lior-character" class="absolute w-20 md:w-24 aspect-[3/4] cursor-grab active:cursor-grabbing z-30 select-none lior-idle" style="bottom: 25%; left: 28%; touch-action: none;">
+                    <img src="assets/lior.png" alt="Lior the Explorer" class="w-full h-full object-contain pointer-events-none filter drop-shadow-md">
+                    <!-- Speech Bubble -->
+                    <div id="lior-bubble" class="absolute -top-12 left-1/2 -translate-x-1/2 bg-amber-50 text-amber-900 px-3 py-1 rounded-lg text-xs font-bold border border-amber-300 shadow-md opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
+                        Drag me to explore!
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PAGE 8: The Venue Details (With Scratch Card) -->
+        <div class="page" data-page="8">
+            <div class="page-content bg-cover bg-center relative flex flex-col justify-center items-center p-8" style="background-image: url('assets/venue.png');">
+                <div class="bg-amber-50/90 border-2 border-amber-800/30 p-6 rounded-xl max-w-md w-full shadow-lg text-center backdrop-blur-sm">
+                    <h2 class="text-2xl font-bold text-amber-950 mb-2">The Hidden Destination</h2>
+                    <p class="text-sm text-amber-900 mb-4 font-sans leading-relaxed">Scratch the gold seal below to reveal Lior's secret party coordinates!</p>
+                    
+                    <!-- Scratch Card Container -->
+                    <div class="relative w-64 h-32 mx-auto overflow-hidden rounded-lg shadow-inner bg-stone-100 border border-stone-300 flex items-center justify-center">
+                        <!-- Secret Text underneath -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                            <h4 class="font-bold text-amber-950 text-lg leading-tight">Balai Cinco</h4>
+                            <p class="text-[11px] font-sans text-amber-900/80 leading-tight">Duhat St., Greenfield Heights Subd.</p>
+                            <a id="link-venue-details" href="https://maps.google.com" target="_blank" class="mt-2 text-xs text-blue-700 underline font-sans font-semibold">View on Google Maps</a>
+                        </div>
+                        <!-- Canvas Overlay -->
+                        <canvas id="scratch-canvas" class="absolute inset-0 cursor-pointer z-10"></canvas>
+                        <div id="scratch-prompt" class="absolute inset-0 flex items-center justify-center pointer-events-none z-20 text-white font-sans font-bold text-xs uppercase tracking-widest drop-shadow-md">
+                            Scratch Here ✨
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 9: RSVP Options (Using Invisible Clickable Hotspots) -->
+        <div class="page" data-page="9">
+            <div class="page-content bg-cover bg-center relative" style="background-image: url('assets/rsvp.png');">
+                
+                <!-- Invisible Clickable Container perfectly aligned over the hand-drawn banners -->
+                <div class="absolute left-1/2 -translate-x-1/2 w-[48%] h-[24%] flex flex-col justify-between" style="top: 42.5%;">
+                    
+                    <!-- Invisible 'Count Me In' Hotspot -->
+                    <button id="btn-rsvp-yes" 
+                            class="w-full h-[45%] cursor-pointer focus:outline-none" 
+                            style="background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important;" 
+                            aria-label="Count Me In">
+                    </button>
+                    
+                    <!-- Invisible 'Sadly, I Cannot Attend' Hotspot -->
+                    <button id="btn-rsvp-no" 
+                            class="w-full h-[45%] cursor-pointer focus:outline-none" 
+                            style="background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important;" 
+                            aria-label="Sadly, I Cannot Attend">
+                    </button>
+                    
+                </div>
+                
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Persistent Navigation Controls -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-6 z-50">
+        <button id="btn-prev" class="px-5 py-2 bg-amber-950 text-amber-50 rounded-full font-sans text-sm font-semibold tracking-wider hover:bg-amber-900 active:scale-95 shadow-md transition-all">◀ Back</button>
+        <button id="btn-next" class="px-5 py-2 bg-amber-950 text-amber-50 rounded-full font-sans text-sm font-semibold tracking-wider hover:bg-amber-900 active:scale-95 shadow-md transition-all">Next ▶</button>
+    </div>
+
+    <!-- Hidden Audio elements for sound effects -->
+    <audio id="snd-flip" src="assets/sounds/page-flip.mp3" preload="auto"></audio>
+    <audio id="snd-close" src="assets/sounds/book-close.mp3" preload="auto"></audio>
+    <audio id="snd-sparkle" src="assets/sounds/sparkle.mp3" preload="auto"></audio>
+
+</body>
+</html>

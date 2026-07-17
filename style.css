@@ -1,0 +1,137 @@
+/* Custom Fonts and Page Setup */
+body {
+    background-color: #1c1917;
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, serif;
+}
+
+/* 3D Storybook Page Stacking Engine */
+.perspective {
+    perspective: 1500px;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.page-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    user-select: none;
+}
+
+/* Flipped Page State */
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* --- Golden Glow Animation for Text --- */
+.text-glow {
+    animation: goldGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes goldGlow {
+    0% {
+        text-shadow: 0 0 4px rgba(217, 119, 6, 0.3), 0 0 8px rgba(217, 119, 6, 0.1);
+    }
+    100% {
+        text-shadow: 0 0 12px rgba(251, 191, 36, 0.8), 0 0 20px rgba(251, 191, 36, 0.5);
+    }
+}
+
+/* --- Drag-and-Drop Explorer Styling --- */
+#lior-character {
+    position: absolute;
+    z-index: 40;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+    mix-blend-mode: multiply; /* Blends watercolor textures seamlessly */
+    transition: transform 0.15s ease-out;
+}
+
+#lior-character img {
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Hover & Active Physical Cues */
+#lior-character:hover {
+    transform: scale(1.05);
+}
+
+#lior-character:active {
+    transform: scale(0.98);
+    cursor: grabbing;
+}
+
+/* --- Micro-Animations for Lior --- */
+.lior-idle {
+    animation: gentleBob 4s ease-in-out infinite;
+}
+
+.lior-walking {
+    animation: walkWobble 0.35s ease-in-out infinite;
+}
+
+@keyframes gentleBob {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes walkWobble {
+    0%, 100% { transform: rotate(-3deg) scale(0.98); }
+    50% { transform: rotate(3deg) scale(1.02); }
+}
+
+/* --- Flying Silhouetted Birds over the Mountain range --- */
+.bird {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235c4033'%3E%3Cpath d='M12 16.5c-1.5-2.5-4-3.5-7-3.5 3 0 5.5.5 7 2.5 1.5-2 4-2.5 7-2.5-3 0-5.5 1-7 3.5z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    opacity: 0.5;
+}
+
+.bird-1 {
+    animation: flyAcross 16s linear infinite;
+    top: 15%;
+}
+
+.bird-2 {
+    animation: flyAcross 22s linear infinite;
+    top: 35%;
+    animation-delay: -5s;
+    transform: scale(0.75);
+}
+
+@keyframes flyAcross {
+    0% { left: -10%; transform: translateY(0) scaleX(1); }
+    50% { transform: translateY(-8px) scaleX(1); }
+    100% { left: 110%; transform: translateY(0) scaleX(1); }
+}
+
+/* --- Complete RSVP Hotspot Security Resets --- */
+#btn-rsvp-yes, #btn-rsvp-no {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
